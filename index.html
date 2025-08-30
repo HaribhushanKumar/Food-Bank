@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fight Against Hunger - Volunteer Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c8a4a;
+            --primary-dark: #1f6b38;
+            --primary-light: #e8f5e9;
+            --secondary-color: #f5a623;
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #757575;
+            --error-color: #d32f2f;
+            --success-color: #388e3c;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--dark-gray);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .required:after {
+            content: " *";
+            color: var(--error-color);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--border-radius);
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(44, 138, 74, 0.2);
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            margin-right: 8px;
+            accent-color: var(--primary-color);
+        }
+        
+        .availability-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .availability-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .availability-item input {
+            margin-right: 8px;
+            accent-color: var(--primary-color);
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-light);
+        }
+        
+        .error {
+            color: var(--error-color);
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .error-message {
+            color: var(--error-color);
+            background-color: #fde8e8;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .success-message {
+            display: none;
+            background-color: #e8f5e9;
+            color: var(--success-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .success-message i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .form-note {
+            font-size: 13px;
+            color: var(--dark-gray);
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+            
+            .availability-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="data:image/jpeg;base64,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" alt="ABC Food Bank Logo" class="logo">
+            <h1>Volunteer Registration</h1>
+            <p class="subtitle">Ranjan our mission to fight hunger in our community</p>
+        </div>
+        
+        <div class="error-message" id="formError">
+            Please correct the errors below before submitting.
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i>
+            <h3>Thank you for your application!</h3>
+            <p>We've received your volunteer registration. Our team will review your information and contact you within 3-5 business days.</p>
+        </div>
+        
+        <form id="volunteerForm">
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-user"></i> Personal Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName" class="required">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Ranjan">
+                        <div class="error" id="firstNameError">Please enter your first name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName" class="required">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Kumar">
+                        <div class="error" id="lastNameError">Please enter your last name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="required">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="ranjan123@gmail.com">
+                        <div class="error" id="emailError">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="required">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="6299561143">
+                        <div class="error" id="phoneError">Please enter a valid phone number</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dob" class="required">Date of Birth</label>
+                        <input type="date" id="dob" name="dob">
+                        <div class="error" id="dobError">You must be at least 16 years old to volunteer</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="required">Gender</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="male" name="gender" value="male">
+                                <label for="male">Male</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="female" name="gender" value="female">
+                                <label for="female">Female</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="other" name="gender" value="other">
+                                <label for="other">Other</label>
+                            </div>
+                        </div>
+                        <div class="error" id="genderError">Please select a gender</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-home"></i> Address Information</h2>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="address" class="required">Street Address</label>
+                        <input type="text" id="address" name="address" placeholder="123 Main St">
+                        <div class="error" id="addressError">Please enter your address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city" class="required">City</label>
+                        <input type="text" id="city" name="city" placeholder="Anytown">
+                        <div class="error" id="cityError">Please enter your city</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="state" class="required">State</label>
+                        <select id="state" name="state">
+                            <option value="">Select State</option>
+                            <option value="PU">Punjab</option>
+                            <option value="MP">Madhya Pradesh</option>
+                            <option value="RS">Rajasthan</option>
+                            <option value="TN">Tamil Nadu</option>
+                            <option value="NL">Nagaland</option>
+                            <option value="BR">Bihar</option>
+                            <option value="MR">Maharasthra</option>
+                            <option value="HR">Haryana</option>
+                            <option value="AP">Arunachal Pradesh</option>
+                            <option value="WB">West Bengal</option>
+                            <option value="UP">Utter Pradesh</option>
+                            <option value="HP">Himachal Predesh</option>
+                            <option value="JK">Jammu and Kashmir</option>
+                            <option value="GJ">Gujarat</option>
+                            <option value="OR">Odisha</option>
+                            <option value="AS">Assam</option>
+                            <option value="KL">Kerala</option>
+                            <option value="KA">Karnataka</option>
+                            <option value="TN">Tamil Nadu</option>
+                            <option value="CT">Chhattisgarh</option>
+                            
+                            
+                            <option value="**">Other</option>
+                        </select>
+                        <div class="error" id="stateError">Please select your state</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="zip" class="required">ZIP Code</label>
+                        <input type="text" id="zip" name="zip" placeholder="12345">
+                        <div class="error" id="zipError">Please enter a valid ZIP code</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-hands-helping"></i> Volunteer Preferences</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="volunteerType" class="required">Volunteer Type</label>
+                        <select id="volunteerType" name="volunteerType">
+                            <option value="">Select Volunteer Type</option>
+                            <option value="foodSorting">Food Sorting/Packing</option>
+                            <option value="distribution">Food Distribution</option>
+                            <option value="delivery">Food Delivery</option>
+                            <option value="admin">Administrative Support</option>
+                            <option value="fundraising">Fundraising/Events</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <div class="error" id="volunteerTypeError">Please select a volunteer type</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skills">Skills/Experience (optional)</label>
+                        <textarea id="skills" name="skills" rows="3" placeholder="Any relevant skills or experience you'd like to share"></textarea>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label class="required">Availability</label>
+                        <p class="form-note">Please select all time slots when you're typically available</p>
+                        <div class="availability-grid">
+                            <div class="availability-item">
+                                <input type="checkbox" id="mondayAM" name="availability" value="mondayAM">
+                                <label for="mondayAM">Monday AM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="mondayPM" name="availability" value="mondayPM">
+                                <label for="mondayPM">Monday PM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="tuesdayAM" name="availability" value="tuesdayAM">
+                                <label for="tuesdayAM">Tuesday AM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="tuesdayPM" name="availability" value="tuesdayPM">
+                                <label for="tuesdayPM">Tuesday PM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="wednesdayAM" name="availability" value="wednesdayAM">
+                                <label for="wednesdayAM">Wednesday AM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="wednesdayPM" name="availability" value="wednesdayPM">
+                                <label for="wednesdayPM">Wednesday PM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="thursdayAM" name="availability" value="thursdayAM">
+                                <label for="thursdayAM">Thursday AM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="thursdayPM" name="availability" value="thursdayPM">
+                                <label for="thursdayPM">Thursday PM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="fridayAM" name="availability" value="fridayAM">
+                                <label for="fridayAM">Friday AM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="fridayPM" name="availability" value="fridayPM">
+                                <label for="fridayPM">Friday PM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="saturdayAM" name="availability" value="saturdayAM">
+                                <label for="saturdayAM">Saturday AM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="saturdayPM" name="availability" value="saturdayPM">
+                                <label for="saturdayPM">Saturday PM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="sundayAM" name="availability" value="sundayAM">
+                                <label for="sundayAM">Sunday AM</label>
+                            </div>
+                            <div class="availability-item">
+                                <input type="checkbox" id="sundayPM" name="availability" value="sundayPM">
+                                <label for="sundayPM">Sunday PM</label>
+                            </div>
+                        </div>
+                        <div class="error" id="availabilityError">Please select at least one availability slot</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> Emergency Contact</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="emergencyContact" class="required">Emergency Contact Name</label>
+                        <input type="text" id="emergencyContact" name="emergencyContact" placeholder="Jane Smith">
+                        <div class="error" id="emergencyContactError">Please enter an emergency contact</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergencyPhone" class="required">Emergency Contact Phone</label>
+                        <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="(123) 456-7890">
+                        <div class="error" id="emergencyPhoneError">Please enter a valid emergency phone number</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-option">
+                    <input type="checkbox" id="agreeTerms" name="agreeTerms">
+                    <label for="agreeTerms" class="required">I agree to the <a href="#" style="color: var(--primary-color);">ABC Food Bank Volunteer Terms and Conditions</a></label>
+                </div>
+                <div class="error" id="agreeTermsError">You must agree to the terms and conditions</div>
+            </div>
+            
+            <div class="button-group">
+                <button type="button" class="btn-secondary" id="resetBtn">Reset Form</button>
+                <button type="submit" class="btn-primary">Submit Application</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('volunteerForm');
+            const resetBtn = document.getElementById('resetBtn');
+            
+            // Reset form button
+            resetBtn.addEventListener('click', function() {
+                form.reset();
+                hideAllErrors();
+            });
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                hideAllErrors();
+                document.getElementById('formError').style.display = 'none';
+                
+                let isValid = validateForm();
+                
+                if (isValid) {
+                    document.getElementById('volunteerForm').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                } else {
+                    document.getElementById('formError').style.display = 'block';
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+            document.getElementById('phone').addEventListener('input', formatPhoneNumber);
+            document.getElementById('emergencyPhone').addEventListener('input', formatPhoneNumber);
+            
+            function formatPhoneNumber(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 0) {
+                    value = '(' + value.substring(0, 3) + ') ' + value.substring(3, 6) + '-' + value.substring(6, 10);
+                }
+                e.target.value = value;
+            }
+            
+            function hideAllErrors() {
+                const errorElements = document.querySelectorAll('.error');
+                errorElements.forEach(element => {
+                    element.style.display = 'none';
+                });
+            }
+            
+            function validateForm() {
+                let isValid = true;
+                const firstName = document.getElementById('firstName').value.trim();
+                if (firstName === '') {
+                    document.getElementById('firstNameError').style.display = 'block';
+                    isValid = false;
+                }
+                const lastName = document.getElementById('lastName').value.trim();
+                if (lastName === '') {
+                    document.getElementById('lastNameError').style.display = 'block';
+                    isValid = false;
+                }
+                const email = document.getElementById('email').value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    document.getElementById('emailError').style.display = 'block';
+                    isValid = false;
+                }
+                const phone = document.getElementById('phone').value.trim();
+                const phoneRegex = /^\(\d{3}\) \d{3}-\d{4}$/;
+                if (!phoneRegex.test(phone)) {
+                    document.getElementById('phoneError').style.display = 'block';
+                    isValid = false;
+                }
+                const dob = document.getElementById('dob').value;
+                if (dob) {
+                    const dobDate = new Date(dob);
+                    const today = new Date();
+                    const minAgeDate = new Date(today.getFullYear() - 16, today.getMonth(), today.getDate());
+                    
+                    if (dobDate > minAgeDate) {
+                        document.getElementById('dobError').style.display = 'block';
+                        isValid = false;
+                    }
+                } else {
+                    document.getElementById('dobError').style.display = 'block';
+                    isValid = false;
+                }
+                const genderSelected = document.querySelector('input[name="gender"]:checked');
+                if (!genderSelected) {
+                    document.getElementById('genderError').style.display = 'block';
+                    isValid = false;
+                }
+                const address = document.getElementById('address').value.trim();
+                if (address === '') {
+                    document.getElementById('addressError').style.display = 'block';
+                    isValid = false;
+                }
+                const city = document.getElementById('city').value.trim();
+                if (city === '') {
+                    document.getElementById('cityError').style.display = 'block';
+                    isValid = false;
+                }
+                const state = document.getElementById('state').value;
+                if (state === '') {
+                    document.getElementById('stateError').style.display = 'block';
+                    isValid = false;
+                }
+                const zip = document.getElementById('zip').value.trim();
+                const zipRegex = /^\d{5}(-\d{4})?$/;
+                if (!zipRegex.test(zip)) {
+                    document.getElementById('zipError').style.display = 'block';
+                    isValid = false;
+                }
+                const volunteerType = document.getElementById('volunteerType').value;
+                if (volunteerType === '') {
+                    document.getElementById('volunteerTypeError').style.display = 'block';
+                    isValid = false;
+                }
+                const availabilitySelected = document.querySelectorAll('input[name="availability"]:checked');
+                if (availabilitySelected.length === 0) {
+                    document.getElementById('availabilityError').style.display = 'block';
+                    isValid = false;
+                }
+                const emergencyContact = document.getElementById('emergencyContact').value.trim();
+                if (emergencyContact === '') {
+                    document.getElementById('emergencyContactError').style.display = 'block';
+                    isValid = false;
+                }
+                const emergencyPhone = document.getElementById('emergencyPhone').value.trim();
+                if (!phoneRegex.test(emergencyPhone)) {
+                    document.getElementById('emergencyPhoneError').style.display = 'block';
+                    isValid = false;
+                }
+                const agreeTerms = document.getElementById('agreeTerms').checked;
+                if (!agreeTerms) {
+                    document.getElementById('agreeTermsError').style.display = 'block';
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+        });
+    </script>
+</body>
+</html>
